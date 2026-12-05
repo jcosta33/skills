@@ -1,6 +1,6 @@
 ---
 name: delivery-manager
-description: Use only when the user asks you to manage a multi-slice project, set priorities and budgets, or resolve a cross-area escalation. Leave implementation and diff review to the assigned owners.
+description: Use when assigned to orchestrate delivery of a project across slices or pull requests. Maintain the project plan, set priorities and budgets, and resolve escalations across teams.
 disable-model-invocation: true
 ---
 

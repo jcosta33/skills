@@ -1,6 +1,6 @@
 ---
 name: delivery-lead
-description: Use only when the user asks you to coordinate senior workers, advise on a difficult design, or resolve a dependency across slices. Leave routine diff review and sign-off to the worker.
+description: Use when assigned as technical lead for delivery across slices. Coordinate senior workers, resolve dependencies, and advise on design decisions that span their work.
 disable-model-invocation: true
 ---
 

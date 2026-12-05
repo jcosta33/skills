@@ -5,11 +5,11 @@ siblings is broken.
 
 ## Edit contract
 
-- One `skills/<name>/SKILL.md` per skill, plus `agents/openai.yaml` holding exactly
-  `policy: {allow_implicit_invocation: false}` (block style). Every skill sets
-  `disable-model-invocation: true` and says "Use only when the user" in its description: skills
-  are manual follow-ups to a failure, never auto-triggered. Every-turn rules belong in AGENTS.md
-  or hooks.
+- Each skill ships one `skills/<name>/SKILL.md` and a block-style `policy.allow_implicit_invocation`
+  in `agents/openai.yaml`. Set it to true only for delivery-manager, delivery-lead, delivery-worker
+  and delivery-coder. Describe the assignment for each role. For other skills set it to false and
+  include "Use only when the user" in the description. Keep `disable-model-invocation: true` for
+  clients that honour that frontmatter key. Every-turn rules belong in AGENTS.md or hooks.
 - Frontmatter holds `name` (the folder name) and a one-line `description`: the action, the real
   trigger in task language, and the nearest exclusion. Never name the skill itself or a sibling.
 - Change a skill only for a witnessed failure. Record the failure and the with/without result in the
@@ -37,8 +37,9 @@ siblings is broken.
 
 ## Trigger eval
 
-No skill is model-invoked, so descriptions now serve the `/name` menu. Run this eval before any
-skill becomes model-invocable again, using the method of Anthropic's skill-creator (`run_eval.py`).
+Run this eval before making another catalog skill model-invocable, using the method of Anthropic's
+skill-creator (`run_eval.py`). For the four Codex delivery assignments, see
+[ADR-0018](docs/adrs/0018-codex-delivery-role-invocation.md).
 
 1. Write about 20 queries in the user's own words: half should trigger, half are near misses that
    share keywords but need another skill or none.

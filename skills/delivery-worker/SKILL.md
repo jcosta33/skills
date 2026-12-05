@@ -1,6 +1,6 @@
 ---
 name: delivery-worker
-description: Use only when the user asks you to own a slice as its senior worker, brief a coder, or sign off on the complete exact diff before independent review. Leave production edits to the coder.
+description: Use when assigned ownership of a delivery slice as its senior worker. Design the change, brief its coder, review the full committed diff, and sign the exact revision before independent review.
 disable-model-invocation: true
 ---
 
