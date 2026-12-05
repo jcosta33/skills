@@ -1,6 +1,6 @@
 ---
 name: delivery-coder
-description: Use only when the user asks you to implement a senior worker’s scoped brief and run its focused checks. Escalate a mismatch before changing the design or widening the edit.
+description: Use when assigned a scoped implementation brief by a senior worker. Edit the specified files, run the focused checks, and return the resulting revision or escalate a mismatch to the worker.
 disable-model-invocation: true
 ---
 

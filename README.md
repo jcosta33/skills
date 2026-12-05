@@ -17,8 +17,8 @@ entry go too.
 
 ## Catalog
 
-Every skill runs only when you call it by name (`/name` in Claude Code, `$name` in Codex), as a
-follow-up when an agent's work falls short. None triggers on its own.
+Codex can select one of the four delivery roles from the assignment. You can also name a role
+explicitly. Call the other catalog skills by name (`/name` in Claude Code, `$name` in Codex).
 
 | Skill                                              | Use                                                 | Failure it prevents                                               |
 | -------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------- |
@@ -52,10 +52,12 @@ Short skills for intents typed again and again.
 | [`wdyt`](./skills/wdyt/SKILL.md)           | judge an open proposal, the user's or yours         | agreeing with an idea because of who proposed it                |
 | [`whatsnext`](./skills/whatsnext/SKILL.md) | one recommended next step and why                   | a menu of options with no pick                                  |
 
-Every skill sets `disable-model-invocation: true` and ships `agents/openai.yaml` with
-`allow_implicit_invocation: false`. Claude Code, Cursor, and VS Code Copilot honour the first, Codex
-the second. Gemini CLI honours neither, so each description also says "Use only when the
-user". claude.ai uploads and the Skills API reject the frontmatter key.
+Every skill sets `disable-model-invocation: true` for Claude Code, Cursor and VS Code Copilot.
+Codex reads `policy.allow_implicit_invocation` in `agents/openai.yaml`. It is true for the four
+delivery roles and false for every other catalog entry. The delivery descriptions identify the
+assigned responsibility. Descriptions for explicit invocation say "Use only when the user" for
+clients such as Gemini CLI that honour neither flag. claude.ai uploads and the Skills API reject
+the frontmatter key.
 
 None of these writes a document of its own; each answers in chat or edits its target. Skills that
 write Corpus artifacts ship with [Corpus](https://github.com/jcosta33/corpus). Sources behind the

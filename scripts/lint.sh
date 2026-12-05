@@ -17,7 +17,7 @@ catalog=$(printf '%s\n' "$rows" | awk 'NF { print ($1 == $2 ? $1 : "label-mismat
 [ -n "$skills" ] || fail "skills/ is empty"
 [ "$skills" = "$catalog" ] || fail "README catalog does not match skills/"
 
-# Payload: one regular SKILL.md per folder, plus agents/openai.yaml for a user-invoked skill.
+# Payload: one regular SKILL.md per folder, plus agents/openai.yaml for its Codex policy.
 [ -z "$(find "$ROOT/skills" -mindepth 4)" ] || fail "nested payload under skills/"
 [ -z "$(find "$ROOT/skills" -mindepth 3 -maxdepth 3 ! \( -type f -path '*/agents/openai.yaml' \))" ] ||
   fail "nested payload under skills/"
@@ -46,19 +46,30 @@ for name in $skills; do
     END { if (!closed || names != 1 || descriptions != 1 || invocations > 1) exit 1 }
   ' "$file" || fail "invalid frontmatter: $name"
 
-  # Every skill is user-invoked only: the frontmatter flag, plus agents/openai.yaml holding exactly
-  # the policy below for Codex, plus a description that says so for harnesses that honour neither.
+  # Other clients use the frontmatter flag. Codex uses agents/openai.yaml.
   grep -qx 'disable-model-invocation: true' "$file" ||
     fail "skill must set disable-model-invocation: true: $name"
-  yaml="$ROOT/skills/$name/agents/openai.yaml"
-  [ -f "$yaml" ] && [ "$(cat "$yaml")" = "$(printf 'policy:\n  allow_implicit_invocation: false')" ] ||
-    fail "user-invoked skill needs agents/openai.yaml with allow_implicit_invocation false: $name"
 
   description=$(sed -n 's/^description: //p' "$file" | head -n 1)
-  case "$description" in
-    *"Use only when the user"*) ;;
-    *) fail "description must say \"Use only when the user\": $name" ;;
+  case "$name" in
+    delivery-manager|delivery-lead|delivery-worker|delivery-coder)
+      implicit=true
+      case "$description" in
+        *"Use only when the user"*) fail "describe the delivery assignment for $name" ;;
+      esac
+      ;;
+    *)
+      implicit=false
+      case "$description" in
+        *"Use only when the user"*) ;;
+        *) fail "$name description must say Use only when the user" ;;
+      esac
+      ;;
   esac
+  yaml="$ROOT/skills/$name/agents/openai.yaml"
+  [ -f "$yaml" ] && [ "$(cat "$yaml")" = "$(printf 'policy:\n  allow_implicit_invocation: %s' "$implicit")" ] ||
+    fail "$name needs agents/openai.yaml with allow_implicit_invocation $implicit"
+
   if printf '%s\n' "$description" | grep -Eqi "(^|[^[:alnum:]-])$name([^[:alnum:]-]|$)"; then
     fail "description names its own skill: $name"
   fi
