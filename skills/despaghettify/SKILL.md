@@ -1,15 +1,24 @@
 ---
 name: despaghettify
-description: Rewrite dense or tangled code into plain, readable code without changing behavior. Use only when the user asks to untangle or make code readable, such as chained ternaries, spread-heavy object building, minified-looking one-liners, or deep nesting. Do not use for prose or for changes in behavior.
+description: Analyze or refactor tangled code while preserving behavior. Use only when the user asks to untangle dense expressions, simplify branching, or separate mixed responsibilities in existing code. Exclude prose and changes to product behavior.
 disable-model-invocation: true
 ---
 
 # Despaghettify
 
-1. Work on the code the user named, else the current diff. Leave all other code alone.
-2. Record behavior first: run the tests that cover the code. If none exist, record what it returns
-   for representative inputs.
-3. Rewrite in the project's own idioms, formatter, and lint rules:
+1. Inspect the named code or the current diff. Identify the decision a reader struggles to follow
+   or the rule a maintainer has to change in multiple places. For an analysis request, report the
+   location, consequence, and smallest useful change, then stop before editing.
+2. Before a rewrite, run the covering tests. If coverage is missing, capture representative results,
+   including overlapping conditions, defaults, errors, and observable side effects where relevant.
+3. Choose the simplest representation that fits the project's idioms:
+   - If independent cases map one key to data, consider a lookup with an explicit default.
+     Keep ordered guards when precedence or short-circuit evaluation explains the policy.
+   - If callers repeat object construction, reuse the owning type's constructor or a named factory.
+     Use a builder when staged construction prevents invalid combinations.
+   - If handlers repeat a business rule or mix it with parsing, storage, or delivery, locate its
+     existing owner. Separate the shared decision from I/O using the project's domain vocabulary.
+     Preserve caller-specific exceptions. Report conflicting behavior before proposing a policy change.
    - A ternary nested or chained more than once becomes if/else, early returns, or a lookup table.
    - Spread used to merge more than one shallow level, or repeated in a loop, becomes explicit
      assignments or one named merge step.
@@ -18,8 +27,10 @@ disable-model-invocation: true
    - Single-letter or abbreviated names outside tiny scopes get names from the project's vocabulary.
    - Deep nesting becomes guard clauses.
    - Control flow hidden in `&&`, `||`, or `??` side effects becomes an explicit if.
-4. Keep types, public names, and behavior. Add no dependency and make no unrelated change.
-5. Rerun the same checks. Treat any difference as a bug in the rewrite: fix or revert that hunk.
-6. Report each change as file:line and the pattern it removed, plus anything left as it was and why.
+4. Preserve types, public names, and behavior. Keep edits in scope and dependency-free.
+   If a wider ownership change would help, report it separately.
+5. Rerun the same checks. Fix or revert any hunk that changes observed behavior.
+6. Report each change by file and line, the difficulty it resolves, and why any flagged code stayed.
 
-Done when: the checks match before and after, and none of the patterns in step 3 remains in scope.
+Done when the analysis identifies a concrete change or explains why the existing code is clear.
+For a rewrite, verify that the difficulty is resolved and the before-and-after checks agree.

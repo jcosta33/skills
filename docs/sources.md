@@ -163,7 +163,7 @@ ADR-0013 maps each line to these.
 
 ## despaghettify
 
-ADR-0015 maps each line to these.
+ADR-0015 records the original readability recipes. [ADR-0020](./adrs/0020-catalog-and-refactoring-scope.md) records José’s request to cover repeated decisions and mixed responsibilities.
 
 - **SkillsBench.** Li et al., 2026 preprint. Compact and standard skills added 19–21.5 points;
   comprehensive ones added 0.7. Backs the narrow scope and short body. https://arxiv.org/abs/2602.12670

@@ -20,24 +20,35 @@ entry go too.
 Codex can select one of the four delivery roles from the assignment. You can also name a role
 explicitly. Call the other catalog skills by name (`/name` in Claude Code, `$name` in Codex).
 
+### Delivery roles
+
+Assign the responsibility the agent will own.
+
 | Skill                                              | Use                                                 | Failure it prevents                                               |
 | -------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------- |
-| [`bulletproof`](./skills/bulletproof/SKILL.md)     | surface and verify the assumptions behind a claim   | an unstated assumption passed off as checked                      |
-| [`debloat`](./skills/debloat/SKILL.md)             | tighten prose without losing facts                  | reformatting that keeps the bloat, or cuts that drop a fact       |
 | [`delivery-coder`](./skills/delivery-coder/SKILL.md) | implement a scoped brief and run its checks | an unreviewed design change when the brief and repository differ |
 | [`delivery-lead`](./skills/delivery-lead/SKILL.md) | coordinate workers on difficult or cross-slice decisions | every diff waits for the technical lead |
 | [`delivery-manager`](./skills/delivery-manager/SKILL.md) | maintain one project's priorities, budgets and owners | separate PR sessions lose the project's dependencies |
 | [`delivery-worker`](./skills/delivery-worker/SKILL.md) | design a slice, brief its coder and sign the full diff | blind review starts on an unsigned or stale head |
-| [`despaghettify`](./skills/despaghettify/SKILL.md) | untangle dense code without changing behavior       | chained ternaries, spread pileups, and minified-looking lines     |
+
+### Workflows
+
+Invoke a workflow by name to apply its method to a task.
+
+| Skill                                              | Use                                                 | Failure it prevents                                               |
+| -------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------- |
+| [`bulletproof`](./skills/bulletproof/SKILL.md)     | surface and verify the assumptions behind a claim   | an unstated assumption passed off as checked                      |
+| [`debloat`](./skills/debloat/SKILL.md)             | tighten prose without losing facts                  | reformatting that keeps the bloat, or cuts that drop a fact       |
+| [`despaghettify`](./skills/despaghettify/SKILL.md) | analyze or untangle dense code and repeated decisions | a readable rewrite that still scatters one rule across callers     |
 | [`dissect`](./skills/dissect/SKILL.md)             | trace one code path to closure                      | "nothing calls this" from a symbol search                         |
 | [`drill`](./skills/drill/SKILL.md)                 | lock name, guarantee, place, slice before coding    | new code beside an existing rule it should have reused            |
 | [`panel`](./skills/panel/SKILL.md)                 | recommend one option from blind analyses            | one correlated pass dressed up as several perspectives            |
 | [`revolver`](./skills/revolver/SKILL.md)           | rotate fresh reviewers one stance at a time, fixing | authors reviewing their own work; findings left unresolved        |
 | [`settle`](./skills/settle/SKILL.md)               | resolve ambiguity by evidence; ask only as a choice | bare questions, guessed preferences, decisions dumped on the user |
 
-### Micro
+### Micro-skills
 
-Short skills for intents typed again and again.
+Invoke a micro-skill by name for one recurring conversational move, such as “where are we?” or “what do you think?”
 
 | Skill                                      | Use                                                 | Failure it prevents                                             |
 | ------------------------------------------ | --------------------------------------------------- | --------------------------------------------------------------- |

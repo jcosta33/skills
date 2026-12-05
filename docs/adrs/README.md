@@ -27,3 +27,4 @@ supersedes or narrows, and this index records the new disposition.
 | [ADR-0017](./0017-portable-delivery-roles.md) | Package four delivery roles for independent manual use | Accepted, narrowed by ADR-0018 |
 | [ADR-0018](./0018-codex-delivery-role-invocation.md) | Codex can select four delivery roles by assignment | Accepted |
 | [ADR-0019](./0019-delivery-briefs-and-evidence.md) | Keep generic briefs and evidence with their delivery role | Accepted |
+| [ADR-0020](./0020-catalog-and-refactoring-scope.md) | Group skills by use and extend scoped refactoring to decisions and ownership | Accepted |
