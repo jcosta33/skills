@@ -29,3 +29,4 @@ supersedes or narrows, and this index records the new disposition.
 | [ADR-0019](./0019-delivery-briefs-and-evidence.md) | Keep generic briefs and evidence with their delivery role | Accepted |
 | [ADR-0020](./0020-catalog-and-refactoring-scope.md) | Group skills by use and extend scoped refactoring to decisions and ownership | Accepted |
 | [ADR-0021](./0021-worker-session-handoff.md) | Confirm a reopenable worker session for persistent delivery | Accepted |
+| [ADR-0022](./0022-delivery-session-scopes.md) | Scope and name delivery sessions and assign parent closeout | Accepted |
