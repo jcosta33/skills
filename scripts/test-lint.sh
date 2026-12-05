@@ -79,6 +79,10 @@ license: MIT/' "$file" > "$file.tmp" && mv "$file.tmp" "$file" ;;
     echo "test-lint: mutation survived: $mutation" >&2
     exit 1
   fi
+  if [ "$expected" = pass ]; then
+    echo "test-lint: valid fixture rejected: $mutation: $output" >&2
+    exit 1
+  fi
   case "$output" in
     *"$expected"*) ;;
     *)

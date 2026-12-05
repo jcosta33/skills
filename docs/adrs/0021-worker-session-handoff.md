@@ -1,7 +1,7 @@
 ---
 type: adr
 id: adr-0021
-status: proposed
+status: accepted
 ---
 
 # Confirm the worker session before marking a slice assigned
