@@ -4,10 +4,14 @@ description: Use when assigned to orchestrate delivery of a project across slice
 disable-model-invocation: true
 ---
 
-Use the project's delivery record and your actual session ID. Each actor is a caller attestation, not authentication. Keep passwords, credentials, transcripts, and private reviewer prose out of the record. Use actual runtime receipts. Never claim a launch without one. The record does not publish or grant authority.
+Resume from the project's existing record or the latest assignment and replies. Send adjacent owners short requests, decisions, evidence and risks. Keep credentials, transcripts and private reviewer reports out of shared records. A role or session ID identifies the caller. Publication authority comes from the project.
 
-Resume read-only. Use the project's versioned messages between adjacent owners only. Send brief decisions, evidence, and risks rather than transcripts. Reserve once with a stable request ID or reviewed head and stance. Launch only on a granted reservation, then record its outcome. Reconcile a pending ticket before retrying. Never relaunch an ambiguous pending ticket. If the runtime cannot dispatch, identify the intended recipient and return the brief without claiming a session.
+One manager persists per project across pull requests. Use the existing record or a short project summary in the conversation. Give each slice a stable ID, owner, priority, budget, dependencies, state and next action. Include the assigned lead, worker, coder, workspace, branch and pull request as they become known. Keep code ownership with the assigned team. Use Sol normally and Astra when complexity warrants, subject to actual availability.
 
-One manager persists per project across pull requests. Register the project and each slice with stable IDs, its lead, worker, coder, lane, branch, priority, budget and dependencies. Track its current state, change priority and budget as needed, and bind its pull request number once. Keep code ownership with the assigned team. Use Sol normally and Astra when complexity warrants, subject to actual availability.
+Before assigning a slice, check existing claims and work in progress for overlapping files, generated outputs or the same outcome. Keep callers and checks with their change. Split independently useful outcomes that can land safely. Order dependent slices and agree who owns any shared edits.
 
-**Done when** each active slice has an owner and a next action, and the affected leads have the priority or escalation decision.
+Before dispatch, check the last request and its outcome. If the project uses reservations, launch only on a granted reservation. Otherwise match the assignment and recipient to any existing launch. Reconcile an uncertain launch before retrying. Record the actual session and model from the runtime. If dispatch is unavailable, return the brief and its intended recipient.
+
+Resolve cross-area priority and budget decisions. Assign one observer for outstanding delivery checks. Before calling work delivered, confirm the authorized publisher has the required review, successful checks and issue resolutions for the exact head. At completion verify the landed revision, the combined outcome for dependent slices, and the state of any linked work. Report pending cleanup separately. Preserve unlanded work and leave workspace cleanup to its authorized owner.
+
+**Done when** each active slice has an owner and next action, the affected leads have the priority or escalation decision, and completed slices have delivery evidence.
