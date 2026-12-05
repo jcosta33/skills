@@ -24,6 +24,10 @@ follow-up when an agent's work falls short. None triggers on its own.
 | -------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------- |
 | [`bulletproof`](./skills/bulletproof/SKILL.md)     | surface and verify the assumptions behind a claim   | an unstated assumption passed off as checked                      |
 | [`debloat`](./skills/debloat/SKILL.md)             | tighten prose without losing facts                  | reformatting that keeps the bloat, or cuts that drop a fact       |
+| [`delivery-coder`](./skills/delivery-coder/SKILL.md) | implement a scoped brief and run its checks | an unreviewed design change when the brief and repository differ |
+| [`delivery-lead`](./skills/delivery-lead/SKILL.md) | coordinate workers on difficult or cross-slice decisions | every diff waits for the technical lead |
+| [`delivery-manager`](./skills/delivery-manager/SKILL.md) | maintain one project's priorities, budgets and owners | separate PR sessions lose the project's dependencies |
+| [`delivery-worker`](./skills/delivery-worker/SKILL.md) | design a slice, brief its coder and sign the full diff | blind review starts on an unsigned or stale head |
 | [`despaghettify`](./skills/despaghettify/SKILL.md) | untangle dense code without changing behavior       | chained ternaries, spread pileups, and minified-looking lines     |
 | [`dissect`](./skills/dissect/SKILL.md)             | trace one code path to closure                      | "nothing calls this" from a symbol search                         |
 | [`drill`](./skills/drill/SKILL.md)                 | lock name, guarantee, place, slice before coding    | new code beside an existing rule it should have reused            |
