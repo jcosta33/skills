@@ -23,14 +23,16 @@ explicitly. Call the other catalog skills by name (`/name` in Claude Code, `$nam
 ### Delivery roles
 
 Start directly at the role the task needs. When delegating a delivery assignment, include the receiving role’s exact skill ID in its brief. In a persistent delivery hierarchy, the lead confirms
-the slice brief reached a standalone worker session the user can reopen and steer.
+the slice brief reached a standalone worker session the user can reopen and steer. Name area managers
+`Manager · <area>`, campaign leads `Lead · <epic or campaign>`, and workers exactly after their PR.
+Leads close finished workers. Managers close finished leads. Each follow-up PR gets a fresh worker.
 
 | Skill                                              | Use                                                 | Failure it prevents                                               |
 | -------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------- |
-| [`delivery-coder`](./skills/delivery-coder/SKILL.md) | implement a scoped brief and run its checks | an unreviewed design change when the brief and repository differ |
-| [`delivery-lead`](./skills/delivery-lead/SKILL.md) | coordinate workers on difficult or cross-slice decisions | every diff waits for the technical lead |
-| [`delivery-manager`](./skills/delivery-manager/SKILL.md) | maintain one project's priorities, budgets and owners | separate PR sessions lose the project's dependencies |
-| [`delivery-worker`](./skills/delivery-worker/SKILL.md) | design a slice, brief its coder and sign the full diff | blind review starts on an unsigned or stale head |
+| [`delivery-coder`](./skills/delivery-coder/SKILL.md) | implement a scoped brief as an embedded subagent in managed delivery | an unreviewed design change when the brief and repository differ |
+| [`delivery-lead`](./skills/delivery-lead/SKILL.md) | coordinate PR workers for one epic or campaign | every diff waits for the technical lead |
+| [`delivery-manager`](./skills/delivery-manager/SKILL.md) | manage priorities and budgets across campaigns in one area | separate PR sessions lose the project's dependencies |
+| [`delivery-worker`](./skills/delivery-worker/SKILL.md) | own one PR, brief its coder and sign the full diff | blind review starts on an unsigned or stale head |
 
 ### Workflows
 
