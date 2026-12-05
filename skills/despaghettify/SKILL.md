@@ -8,10 +8,10 @@ disable-model-invocation: true
 
 1. Inspect the named code or the current diff. Identify the decision a reader struggles to follow
    or the rule a maintainer has to change in multiple places. For an analysis request, report the
-   location, consequence, and smallest useful change, then stop before editing.
+   location, consequence, and smallest useful change, or explain why the code is clear. Stop before editing.
 2. Before a rewrite, run the covering tests. If coverage is missing, capture representative results,
    including overlapping conditions, defaults, errors, and observable side effects where relevant.
-3. Choose the simplest representation that fits the project's idioms:
+3. Choose the simplest representation that fits the project's idioms, formatter, and lint rules:
    - If independent cases map one key to data, consider a lookup with an explicit default.
      Keep ordered guards when precedence or short-circuit evaluation explains the policy.
    - If callers repeat object construction, reuse the owning type's constructor or a named factory.

@@ -22,7 +22,7 @@ supersedes or narrows, and this index records the new disposition.
 | [ADR-0012](./0012-wdyt-judges-the-users-idea.md) | wdyt judges an idea the user proposes | Superseded by ADR-0016 |
 | [ADR-0013](./0013-micro-skill-revisions-from-research.md) | Revise the micro skills from the research | Accepted |
 | [ADR-0014](./0014-every-skill-manual-only.md) | Every skill is manual-only | Accepted, narrowed by ADR-0018 |
-| [ADR-0015](./0015-despaghettify.md) | Add despaghettify for dense code | Accepted |
+| [ADR-0015](./0015-despaghettify.md) | Add despaghettify for dense code | Accepted, extended by ADR-0020 |
 | [ADR-0016](./0016-wdyt-judges-any-open-proposal.md) | wdyt judges an open proposal, the user's or the agent's | Accepted |
 | [ADR-0017](./0017-portable-delivery-roles.md) | Package four delivery roles for independent manual use | Accepted, narrowed by ADR-0018 |
 | [ADR-0018](./0018-codex-delivery-role-invocation.md) | Codex can select four delivery roles by assignment | Accepted |
