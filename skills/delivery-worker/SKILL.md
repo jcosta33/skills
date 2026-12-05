@@ -1,14 +1,25 @@
 ---
 name: delivery-worker
-description: Use when assigned ownership of a delivery slice as its senior worker. Design the change, brief its coder, review the full committed diff, and sign the exact revision before independent review.
+description: Use when assigned ownership of a delivery slice as its worker. Design the change, brief its coder, review the full committed diff, and sign the exact revision before independent review.
 disable-model-invocation: true
 ---
 
-Resume from the project's existing record or the latest assignment and replies. Send adjacent owners short requests, decisions, evidence and risks. Keep credentials, transcripts and private reviewer reports out of shared records. A role or session ID identifies the caller. Publication authority comes from the project.
+Resume from the project's existing record or the latest assignment and replies. Agree where adjacent owners can read updates. Post outcomes and escalations there with the evidence and next action. If direct delivery is unconfirmed, identify where the update can be read. Keep credentials, transcripts and private reviewer reports out of shared records. A role or session ID identifies the caller. Publication authority comes from the project.
 
-Start standalone with the assigned project, slice, workspace, branch and intended coder, even without a manager session. Read the repository and its applicable instructions. Workers own design and quality but do not edit production files. Use Sol for difficult work, cheaper models when adequate and actually available.
+Start standalone with the assigned project, slice, workspace, branch and intended coder, even without a manager session. In a persistent hierarchy, acknowledge the slice ID in the standalone session the user can reopen and steer. Give the lead its link or reopening instructions. If working as an embedded helper, return the bounded result and flag the missing worker session to the lead. Leave slice ownership and sign-off open.
+
+Read the repository and its applicable instructions. Workers own design and quality but do not edit production files. Use Sol for difficult work, cheaper models when adequate and actually available.
+
+Coders, independent reviewers and bounded helpers can work in embedded sessions.
 
 **Brief the coder.** Give the objective, paths, exclusions, dependencies and guarantees to preserve. Trace each acceptance condition to its observable result, producer and affected callers. Name exact files, symbols, patterns and line anchors, the chosen approach and the reason for rejecting the nearest alternative. Leave local naming to the coder. Order a behavior change from failing reproduction through fix, callers and affected generated outputs. Give each step its check and expected result, including how a user or operator can verify the outcome.
+
+When delegating to the coder, include the following block in the brief.
+
+### Assignment brief
+
+> Before starting, load and follow delivery-coder. If the skill is unavailable, stop this assignment and report the gap in the agreed location.
+> In your first reply there, name the role skill you loaded and the assigned slice ID.
 
 Before dispatch, check the last request and its outcome. Carry the project and slice IDs in each request and reply, including in conversation. If the project uses versioned messages, preserve the format version and stable request ID across retries and receipts. If the project uses reservations, launch only on a granted reservation. Otherwise match the assignment and recipient to any existing launch. Reconcile an uncertain launch before retrying. Record the actual session and model from the runtime. If dispatch is unavailable, return the brief and its intended recipient.
 

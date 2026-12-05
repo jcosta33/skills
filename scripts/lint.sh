@@ -74,9 +74,33 @@ for name in $skills; do
     fail "description names its own skill: $name"
   fi
 
-  # Standalone: no sibling names, no relative links out of the folder.
+  # Only the quoted assignment brief may refer to the receiving role.
+  case "$name" in
+    delivery-manager) receiver=delivery-lead ;;
+    delivery-lead) receiver=delivery-worker ;;
+    delivery-worker) receiver=delivery-coder ;;
+    *) receiver='' ;;
+  esac
+  if [ -n "$receiver" ]; then
+    # A blank line can separate the heading from its contiguous Markdown quote.
+    awk -v id="$receiver" '
+      BEGIN { token = "(^|[^[:alnum:]_-])" id "([^[:alnum:]_-]|$)" }
+      /^### Assignment brief$/ { heading = 1; quoted = 0; next }
+      heading && /^[[:space:]]*$/ { next }
+      {
+        quoted = (heading || quoted) && /^>/
+        heading = 0
+        if (tolower($0) ~ token) {
+          if (!quoted || $0 !~ token) misplaced = 1
+          else found = 1
+        }
+      }
+      END { exit !(found && !misplaced) }
+    ' "$file" || fail "$name needs exact $receiver in its assignment brief only"
+  fi
   for other in $skills; do
     [ "$other" = "$name" ] && continue
+    [ "$other" = "$receiver" ] && continue
     if grep -Eqi "(^|[^[:alnum:]-])$other([^[:alnum:]-]|$)" "$file"; then
       fail "$name names sibling skill $other"
     fi

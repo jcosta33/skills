@@ -11,7 +11,7 @@ siblings is broken.
   include "Use only when the user" in the description. Keep `disable-model-invocation: true` for
   clients that honour that frontmatter key. Every-turn rules belong in AGENTS.md or hooks.
 - Frontmatter holds `name` (the folder name) and a one-line `description`: the action, the real
-  trigger in task language, and the nearest exclusion. Never name the skill itself or a sibling.
+  trigger in task language, and the nearest exclusion. Keep skill IDs out of descriptions. In skill bodies, a managed delivery brief names its receiving role in the quoted block under the Assignment brief heading. All other sibling references remain excluded.
 - Change a skill only for a witnessed failure. Record the failure and the with/without result in the
   commit message.
 - Skills write no document of their own: they answer in chat or edit their target.
