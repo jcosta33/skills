@@ -22,7 +22,8 @@ explicitly. Call the other catalog skills by name (`/name` in Claude Code, `$nam
 
 ### Delivery roles
 
-Assign the responsibility the agent will own.
+Start directly at the role the task needs. When delegating a delivery assignment, include the receiving role’s exact skill ID in its brief. In a persistent delivery hierarchy, the lead confirms
+the slice brief reached a standalone worker session the user can reopen and steer.
 
 | Skill                                              | Use                                                 | Failure it prevents                                               |
 | -------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------- |

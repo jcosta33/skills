@@ -29,12 +29,16 @@ for case in \
   'agents-extra:nested payload' \
   'self-name:names its own skill' \
   'sibling-name:names sibling skill' \
+  'missing-handoff:needs exact delivery-coder' \
+  'extra-handoff-reference:needs exact delivery-lead' \
+  'wrong-handoff:needs exact delivery-worker' \
+  'reworded-handoff:pass' \
   'method-name:names a thinker or method' \
   'broken-link:broken link'; do
   mutation=${case%%:*}
   expected=${case#*:}
   fixture="$TMP/$mutation"
-  mkdir -p "$fixture"
+  mkdir -p "$fixture/evals"  # AGENTS.md links to the evaluation directory.
   cp -R "$ROOT/README.md" "$ROOT/AGENTS.md" "$ROOT/skills" "$ROOT/scripts" "$fixture/"
   [ -d "$ROOT/docs" ] && cp -R "$ROOT/docs" "$fixture/"
   chmod -R u+w "$fixture"
@@ -59,11 +63,19 @@ license: MIT/' "$file" > "$file.tmp" && mv "$file.tmp" "$file" ;;
     agents-extra) printf 'x\n' > "$fixture/skills/$skill/agents/notes.md" ;;
     self-name) sed "s/^description: .*/description: Use only when the user asks for $skill./" "$file" > "$file.tmp" && mv "$file.tmp" "$file" ;;
     sibling-name) printf '\nThen run %s.\n' "$other" >> "$file" ;;
+    missing-handoff) f="$fixture/skills/delivery-worker/SKILL.md"
+      sed '/^>/d' "$f" > "$f.tmp" && mv "$f.tmp" "$f" ;;
+    extra-handoff-reference) echo 'Ask delivery-lead again.' >> "$fixture/skills/delivery-manager/SKILL.md" ;;
+    wrong-handoff) f="$fixture/skills/delivery-lead/SKILL.md"
+      sed '/^>/s/delivery-worker/delivery-coder/g' "$f" > "$f.tmp" && mv "$f.tmp" "$f" ;;
+    reworded-handoff) f="$fixture/skills/delivery-manager/SKILL.md"
+      sed '/^>/s/.*delivery-lead.*/> Load and follow delivery-lead before you begin. Report if unavailable./' "$f" > "$f.tmp" && mv "$f.tmp" "$f" ;;
     method-name) printf '\nRun a Premortem first.\n' >> "$file" ;;
     broken-link) printf '\n[gone](./missing.md)\n' >> "$fixture/README.md" ;;
   esac
 
   if output=$(sh "$fixture/scripts/lint.sh" "$fixture" 2>&1); then
+    [ "$expected" = pass ] && continue
     echo "test-lint: mutation survived: $mutation" >&2
     exit 1
   fi
@@ -76,4 +88,4 @@ license: MIT/' "$file" > "$file.tmp" && mv "$file.tmp" "$file" ;;
   esac
 done
 
-echo "test-lint: OK (18 mutations killed)"
+echo "test-lint: OK (21 mutations killed, reworded handoff passed)"
