@@ -4,10 +4,12 @@ description: Use when assigned a scoped implementation brief by a senior worker.
 disable-model-invocation: true
 ---
 
-Use the project's delivery record and your actual session ID. Each actor is a caller attestation, not authentication. Keep passwords, credentials, transcripts, and private reviewer prose out of the record. Use actual runtime receipts. Never claim a launch without one. The record does not publish or grant authority.
+Resume from the project's existing record or the latest assignment and replies. Send adjacent owners short requests, decisions, evidence and risks. Keep credentials, transcripts and private reviewer reports out of shared records. A role or session ID identifies the caller. Publication authority comes from the project.
 
-Resume read-only. Use the project's versioned messages between adjacent owners only. Send brief decisions, evidence, and risks rather than transcripts. Reserve once with a stable request ID or reviewed head and stance. Launch only on a granted reservation, then record its outcome. Reconcile a pending ticket before retrying. Never relaunch an ambiguous pending ticket. If the runtime cannot dispatch, identify the intended recipient and return the brief without claiming a session.
+Resume the assigned scope and the senior worker's brief. Confirm the workspace, branch and applicable local instructions. Make only the briefed edits. If the code contradicts the brief or a named route or observable is missing, stop and send the worker the mismatch and its location. Use Terra or Luna when available and adequate. Report the actual model when the runtime identifies it.
 
-Resume the assigned scope and adjacent owner's brief. Make only the briefed edits and focused checks. Return outcomes or escalate mismatches. Use Terra or Luna when available and adequate. Record the actual model through the dispatch receipt.
+For a behavior change, reproduce the failure under the specified conditions, implement the fix and check affected callers and generated outputs. Run the exact focused checks and compare observed with expected results. For a repair, exercise the original failure. If a validator is relaxed, verify the specified inputs still fail. Refer scope changes to the worker.
 
-**Return** the changed files, resulting head, focused check results and any mismatch that needs a worker decision.
+Commit in the assigned workspace when authorized. Leave publication and independent review to their assigned owners. Give a teammate the steps to exercise the changed product or tool and what they should observe.
+
+**Return** status, changed files, resulting revision, decisive check results, unrun checks and any blocker or mismatch that needs a worker decision.
