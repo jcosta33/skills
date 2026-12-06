@@ -1,44 +1,19 @@
-# AGENTS.md — skills
+# Working on this catalog
 
-This repository ships independently installable Markdown skills. A skill that works only beside its
-siblings is broken.
+Keep each skill independently installable. Use the folder name as its ID and describe the
+assignment or request that calls for it. Keep the instructions portable across clients.
 
-## Edit contract
+The four delivery roles allow invocation from a parent’s assignment. A managed brief names the
+exact receiving skill in its Assignment brief block. The other catalog entries are explicit-only.
+Keep the skill’s invocation metadata consistent with its intended use.
 
-- Keep skill instructions portable across clients. The four delivery roles must be callable by
-  an agent acting on a parent's assignment. The other catalog skills require an explicit user request.
-  Keep each skill's invocation metadata consistent with that behavior.
-  Every-turn rules belong in AGENTS.md or hooks.
-- Use the folder name in `name` and describe the assignment or trigger in task language. In a
-  managed delivery handoff, put the exact receiving skill ID in the quoted Assignment brief.
-- Change a skill only for a witnessed failure. Record the failure and the with/without result in the
-  commit message.
-- Skills write no document of their own: they answer in chat or edit their target.
-- Update the README catalog row with every skill addition or removal, and
-  [`docs/sources.md`](docs/sources.md) when a sourced line changes or leaves.
-- Record each load-bearing decision as a new ADR in [`docs/adrs/`](docs/adrs/README.md) and add
-  its index row. Never edit an accepted ADR; supersede it. Research reports live in
-  [`docs/research/`](docs/research/README.md).
+Write plain instructions with an observable outcome. Skills answer in chat or edit the user’s
+target. Put catalog-wide guidance here and keep each skill focused on its own task.
 
-## Authoring rules
+Keep the README catalog in sync when a skill is added, renamed or removed. When changing behavior,
+check the case that motivated the change and report what you verified. For a change to automatic
+selection, include a request that should select the skill and a similar request that should not.
 
-- Write plain steps with a checkable output. Credit sources in [`docs/sources.md`](docs/sources.md).
-- Keep at most 10 load-bearing rules, most important first; models favor earlier instructions.
-- Write "If C, do X". No hedges or modal verbs.
-- End with **Done when** plus an observable check, or with the exact output to return.
-- Specify only what a model change would break; drop what the model already does by default.
-- A rewrite ships only if it beats paraphrases of the old text that keep its meaning; format alone
-  swings results widely.
-
-## Trigger eval
-
-Run this evaluation before enabling automatic selection for another skill. See the
-[trigger evaluation](evals/trigger/README.md) for the existing test setup.
-
-1. Write about 20 queries in the user's own words: half should trigger, half are near misses that
-   share keywords but need another skill or none.
-2. Run each query 3 times in a fresh conversation each time, using the same pinned model. A should-trigger query passes
-   at a trigger rate of 0.5 or more; a near miss passes below 0.5.
-3. Run the old and the new description on the same set. Keep the new one only if it passes more
-   queries and adds no false trigger.
-4. Commit the query set and the per-query rates under [`evals/`](evals/).
+Existing [decisions](docs/adrs/README.md), [sources](docs/sources.md), and
+[evaluations](evals/README.md) explain earlier choices. Preserve the original record when
+describing a later change.

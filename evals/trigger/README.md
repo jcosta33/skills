@@ -17,7 +17,7 @@ All five new descriptions pass more queries than the old ones and add no false t
 ## Method
 
 - **Basis.** The method of Anthropic's skill-creator `scripts/run_eval.py`.
-- **Queries.** 20 per skill: 10 should trigger and 10 are near misses. They are written in the owner's own phrasing (`corpus-review/micro-candidates-history.md`).
+- **Queries.** 20 per skill: 10 should trigger and 10 are near misses. They are written in the owner's own phrasing ([micro-candidates-history.md](../../docs/research/micro-candidates-history.md)).
 - **Runs.** Each query ran 3 times through `claude -p` with `--model claude-opus-5-5`. The binary was Claude Code 2.1.317; the installed 2.1.173 refuses Opus 5.5.
 - **Pass rule.** A should-trigger query passes at a trigger rate of 0.5 or more; a near miss passes below 0.5.
 - **Detection.** As in `run_eval.py`: a run counts as a trigger only if its first tool call is `Skill` naming the skill under test, or a `Read` of that skill's file. Any other first tool call counts as no trigger.

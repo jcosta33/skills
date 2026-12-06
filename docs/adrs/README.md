@@ -1,10 +1,8 @@
 # Architecture decision records
 
-One record per load-bearing decision about this catalog: its context, the decision, the rationale,
-and the evidence. Form follows the short ADRs of [Corpus](https://github.com/jcosta33/corpus/tree/main/docs/adrs).
-
-An accepted ADR is not edited in place. A changed decision gets a new ADR that names the one it
-supersedes or narrows, and this index records the new disposition.
+These records explain decisions at the time they were made. The current catalog and invocation
+settings are in the [README](../../README.md). The catalog validator and CI workflow described in
+older records were [removed](https://github.com/jcosta33/skills/pull/9).
 
 | ADR | Decision | Status |
 | --- | --- | --- |

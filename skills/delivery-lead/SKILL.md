@@ -16,7 +16,7 @@ Assign one worker to each PR. For an existing PR, check its URL and worker sessi
 ### Assignment brief
 
 > Before starting, load and follow delivery-worker. If the skill is unavailable, stop this assignment and report the gap in the agreed location.
-> In your first reply there, name the role skill you loaded and the assigned slice ID. For a persistent assignment, include the worker session link or instructions to reopen it.
+> In your first reply there, name the role skill you loaded and the assigned slice ID. For a persistent assignment, include the actual model and the worker session link or instructions to reopen it.
 
 Use the intended PR title for the worker session until the PR opens. Then match the current PR title exactly, including case and punctuation. Rename the session if the PR is retitled. Record its PR URL alongside its session link to distinguish identical titles.
 
