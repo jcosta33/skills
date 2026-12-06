@@ -30,3 +30,4 @@ supersedes or narrows, and this index records the new disposition.
 | [ADR-0020](./0020-catalog-and-refactoring-scope.md) | Group skills by use and extend scoped refactoring to decisions and ownership | Accepted |
 | [ADR-0021](./0021-worker-session-handoff.md) | Confirm a reopenable worker session for persistent delivery | Accepted |
 | [ADR-0022](./0022-delivery-session-scopes.md) | Scope and name delivery sessions and assign parent closeout | Accepted |
+| [ADR-0023](./0023-pr-worker-model-tier.md) | Assign PR workers to the tier immediately below frontier | Accepted |
