@@ -54,6 +54,7 @@ Invoke a micro-skill by name for one recurring conversational move, such as “w
 
 | Skill                                      | Use                                                 | Failure it prevents                                             |
 | ------------------------------------------ | --------------------------------------------------- | --------------------------------------------------------------- |
+| [`advisor`](./skills/advisor/SKILL.md) | get one fresh, blind second opinion | the advisor echoes the conclusion in its brief |
 | [`handoff`](./skills/handoff/SKILL.md)     | paste-ready brief for a fresh agent, in chat        | a successor that redoes finished work or misses a trap          |
 | [`onward`](./skills/onward/SKILL.md)       | keep going to the stop condition                    | stopping for check-ins the rules already allow                  |
 | [`proper`](./skills/proper/SKILL.md)       | audit the last change for shortcuts and extra scope | stubs, masking fallbacks, and unrequested edits shipped as done |
@@ -62,6 +63,7 @@ Invoke a micro-skill by name for one recurring conversational move, such as “w
 | [`sitrep`](./skills/sitrep/SKILL.md)       | status from live git, GitHub, and tests             | a status report recalled from memory                            |
 | [`stepback`](./skills/stepback/SKILL.md)   | question whether the approach should exist          | polishing work that should be skipped or redone                 |
 | [`tldr`](./skills/tldr/SKILL.md)           | decision-only short version                         | a summary that buries the decision under process                |
+| [`wdym`](./skills/wdym/SKILL.md) | pause and explain what you meant in plain language | work continues while the user is still trying to understand the decision |
 | [`wdyt`](./skills/wdyt/SKILL.md)           | judge an open proposal, the user's or yours         | agreeing with an idea because of who proposed it                |
 | [`whatsnext`](./skills/whatsnext/SKILL.md) | one recommended next step and why                   | a menu of options with no pick                                  |
 
