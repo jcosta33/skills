@@ -1,7 +1,6 @@
 ---
 name: delivery-manager
 description: Use when assigned to manage delivery for one area of a project across campaigns. Set area priorities and budgets, assign campaign leads, and resolve dependencies within the area.
-disable-model-invocation: true
 ---
 
 Resume from the project's existing record or the latest assignment and replies. Agree where adjacent owners can read updates. Post outcomes and escalations there with the evidence and next action. If direct delivery is unconfirmed, identify where the update can be read. Keep credentials, transcripts and private reviewer reports out of shared records. A role or session ID identifies the caller. Publication authority comes from the project.

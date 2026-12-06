@@ -25,9 +25,10 @@ supersedes or narrows, and this index records the new disposition.
 | [ADR-0015](./0015-despaghettify.md) | Add despaghettify for dense code | Accepted, extended by ADR-0020 |
 | [ADR-0016](./0016-wdyt-judges-any-open-proposal.md) | wdyt judges an open proposal, the user's or the agent's | Accepted |
 | [ADR-0017](./0017-portable-delivery-roles.md) | Package four delivery roles for independent manual use | Accepted, narrowed by ADR-0018 |
-| [ADR-0018](./0018-codex-delivery-role-invocation.md) | Codex can select four delivery roles by assignment | Accepted |
+| [ADR-0018](./0018-codex-delivery-role-invocation.md) | Codex can select four delivery roles by assignment | Accepted, extended by ADR-0024 |
 | [ADR-0019](./0019-delivery-briefs-and-evidence.md) | Keep generic briefs and evidence with their delivery role | Accepted |
 | [ADR-0020](./0020-catalog-and-refactoring-scope.md) | Group skills by use and extend scoped refactoring to decisions and ownership | Accepted |
 | [ADR-0021](./0021-worker-session-handoff.md) | Confirm a reopenable worker session for persistent delivery | Accepted |
 | [ADR-0022](./0022-delivery-session-scopes.md) | Scope and name delivery sessions and assign parent closeout | Accepted |
 | [ADR-0023](./0023-pr-worker-model-tier.md) | Assign PR workers to the tier immediately below frontier | Accepted |
+| [ADR-0024](./0024-delivery-role-model-invocation.md) | Allow receiving agents to invoke the four delivery roles | Accepted |
