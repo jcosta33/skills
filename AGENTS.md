@@ -8,8 +8,8 @@ siblings is broken.
 - Each skill ships one `skills/<name>/SKILL.md` and a block-style `policy.allow_implicit_invocation`
   in `agents/openai.yaml`. Set it to true only for delivery-manager, delivery-lead, delivery-worker
   and delivery-coder. Describe the assignment for each role. For other skills set it to false and
-  include "Use only when the user" in the description. Keep `disable-model-invocation: true` for
-  clients that honour that frontmatter key. Every-turn rules belong in AGENTS.md or hooks.
+  include "Use only when the user" in the description. Set `disable-model-invocation: true` only for these explicit-only
+  skills. Omit the flag on the four delivery roles so agents can load them from a parent’s brief. Every-turn rules belong in AGENTS.md or hooks.
 - Frontmatter holds `name` (the folder name) and a one-line `description`: the action, the real
   trigger in task language, and the nearest exclusion. Keep skill IDs out of descriptions. In skill bodies, a managed delivery brief names its receiving role in the quoted block under the Assignment brief heading. All other sibling references remain excluded.
 - Change a skill only for a witnessed failure. Record the failure and the with/without result in the

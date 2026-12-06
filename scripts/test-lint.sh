@@ -27,6 +27,7 @@ for case in \
   'model-invoked:must set disable-model-invocation' \
   'no-use-only:Use only when the user' \
   'agents-extra:nested payload' \
+  'blocked-role:must allow model invocation' \
   'self-name:names its own skill' \
   'sibling-name:names sibling skill' \
   'missing-handoff:needs exact delivery-coder' \
@@ -61,6 +62,10 @@ license: MIT/' "$file" > "$file.tmp" && mv "$file.tmp" "$file" ;;
     model-invoked) grep -vx 'disable-model-invocation: true' "$file" > "$file.tmp" && mv "$file.tmp" "$file" ;;
     no-use-only) sed 's/Use only when the user/Use when the user/' "$file" > "$file.tmp" && mv "$file.tmp" "$file" ;;
     agents-extra) printf 'x\n' > "$fixture/skills/$skill/agents/notes.md" ;;
+    blocked-role) f="$fixture/skills/delivery-coder/SKILL.md"
+      sed '/^name: /a\
+disable-model-invocation: true
+' "$f" > "$f.tmp" && mv "$f.tmp" "$f" ;;
     self-name) sed "s/^description: .*/description: Use only when the user asks for $skill./" "$file" > "$file.tmp" && mv "$file.tmp" "$file" ;;
     sibling-name) printf '\nThen run %s.\n' "$other" >> "$file" ;;
     missing-handoff) f="$fixture/skills/delivery-worker/SKILL.md"
@@ -92,4 +97,4 @@ license: MIT/' "$file" > "$file.tmp" && mv "$file.tmp" "$file" ;;
   esac
 done
 
-echo "test-lint: OK (21 mutations killed, reworded handoff passed)"
+echo "test-lint: OK (22 mutations killed, reworded handoff passed)"

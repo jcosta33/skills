@@ -47,19 +47,20 @@ for name in $skills; do
   ' "$file" || fail "invalid frontmatter: $name"
 
   # Other clients use the frontmatter flag. Codex uses agents/openai.yaml.
-  grep -qx 'disable-model-invocation: true' "$file" ||
-    fail "skill must set disable-model-invocation: true: $name"
+  disabled=$(sed -n '2,/^---$/s/^disable-model-invocation: //p' "$file")
 
   description=$(sed -n 's/^description: //p' "$file" | head -n 1)
   case "$name" in
     delivery-manager|delivery-lead|delivery-worker|delivery-coder)
       implicit=true
+      [ "$disabled" != true ] || fail "$name must allow model invocation"
       case "$description" in
         *"Use only when the user"*) fail "describe the delivery assignment for $name" ;;
       esac
       ;;
     *)
       implicit=false
+      [ "$disabled" = true ] || fail "$name must set disable-model-invocation: true"
       case "$description" in
         *"Use only when the user"*) ;;
         *) fail "$name description must say Use only when the user" ;;
