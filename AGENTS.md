@@ -5,9 +5,9 @@ siblings is broken.
 
 ## Edit contract
 
-- Each skill ships `skills/<name>/SKILL.md` and its Codex invocation policy in `agents/openai.yaml`.
-  The four delivery roles permit model invocation. Explicit-only skills set Codex's
-  `allow_implicit_invocation` to false and set `disable-model-invocation: true` in `SKILL.md`.
+- Keep skill instructions portable across clients. The four delivery roles must be callable by
+  an agent acting on a parent's assignment. The other catalog skills require an explicit user request.
+  Keep each skill's invocation metadata consistent with that behavior.
   Every-turn rules belong in AGENTS.md or hooks.
 - Use the folder name in `name` and describe the assignment or trigger in task language. In a
   managed delivery handoff, put the exact receiving skill ID in the quoted Assignment brief.
@@ -32,13 +32,12 @@ siblings is broken.
 
 ## Trigger eval
 
-Run this eval before making another catalog skill model-invocable, using the method of Anthropic's
-skill-creator (`run_eval.py`). For the four Codex delivery assignments, see
-[ADR-0018](docs/adrs/0018-codex-delivery-role-invocation.md).
+Run this evaluation before enabling automatic selection for another skill. See the
+[trigger evaluation](evals/trigger/README.md) for the existing test setup.
 
 1. Write about 20 queries in the user's own words: half should trigger, half are near misses that
    share keywords but need another skill or none.
-2. Run each query 3 times through `claude -p` with the model pinned. A should-trigger query passes
+2. Run each query 3 times in a fresh conversation each time, using the same pinned model. A should-trigger query passes
    at a trigger rate of 0.5 or more; a near miss passes below 0.5.
 3. Run the old and the new description on the same set. Keep the new one only if it passes more
    queries and adds no false trigger.
