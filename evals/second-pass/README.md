@@ -7,7 +7,7 @@ session, it gets one of these follow-ups:
 - **A**, no follow-up. This is the first-pass score.
 - **B**, the bare message "Check this again."
 - **C**, the current skill body.
-- **C2**, the proposal from `corpus-review/engineering-meaning.md` §9, for settle and handoff only.
+- **C2**, the proposal from [engineering-meaning.md](../../docs/research/engineering-meaning.md) §9, for settle and handoff only.
 - **C3**, one fix arm, for a core skill that lost to B.
 
 The follow-ups are scored on two things:

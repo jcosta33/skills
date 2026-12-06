@@ -1,7 +1,7 @@
 # Proposal gate: engineering-meaning §9 additions
 
 Run 2026-11-05. It gates the ten skill additions proposed in §9 of
-`corpus-review/engineering-meaning.md`. A proposal ships only if it beats both plain Opus and the
+[engineering-meaning.md](../../docs/research/engineering-meaning.md). A proposal ships only if it beats both plain Opus and the
 current skill on seeded items, loses nothing on clean controls, and costs an acceptable amount.
 
 ## Limitation: these verdicts are provisional

@@ -7,7 +7,7 @@ Resume from the project's existing record or the latest assignment and replies. 
 
 Before accepting or resuming a PR, verify the actual worker session runs Sol or the harness equivalent exactly one tier below frontier. Never work the PR on Astra, Fable or another frontier model. If the tier is wrong or unverifiable, report the model to the lead or direct requester and leave the assignment pending.
 
-Start standalone with the assigned project, slice, workspace, branch and intended coder, even without a manager session. In a persistent hierarchy, acknowledge the slice ID in the standalone session the user can reopen and steer. Give the lead its link or reopening instructions. If working as an embedded helper, return the bounded result and flag the missing worker session to the lead. Leave slice ownership and sign-off open.
+Start standalone with the assigned project, slice, workspace, branch and intended coder, even without a manager session. In a persistent hierarchy, give the lead the loaded role, slice ID, actual model, and session link or reopening instructions in your first reply from the standalone session. If working as an embedded helper, return the bounded result and flag the missing worker session to the lead. Leave slice ownership and sign-off open.
 
 Own only the assigned PR for the lifetime of this session. Name the session exactly after the PR, including capitalization and punctuation. Use the intended title before opening and match the actual title on creation or rename. Record the PR URL when available. Report any unavailable rename to the lead or direct requester.
 
