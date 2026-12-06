@@ -1,6 +1,6 @@
 ---
 type: adr
-id: adr-0023
+id: adr-0024
 status: accepted
 ---
 

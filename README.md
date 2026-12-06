@@ -81,4 +81,4 @@ skills: [`docs/sources.md`](./docs/sources.md). Decisions: [`docs/adrs`](./docs/
 ## Security
 
 Inspect instructions before installation: you are installing words into an agent's head. Payloads
-are Markdown, plus a two-line Codex policy file in each skill. The shell scripts under `scripts/` lint this repository and never ship.
+are Markdown, plus a two-line Codex policy file in each skill.
