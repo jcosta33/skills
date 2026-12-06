@@ -6,9 +6,8 @@ Portable Markdown skills for coding agents. Each folder under [`skills/`](./skil
 ## Install
 
 ```bash
-npx skills add jcosta33/skills -g -a codex
-npx skills add jcosta33/skills -g -a claude-code
-npx skills add jcosta33/skills --skill revolver -g -a codex
+npx skills add jcosta33/skills -g
+npx skills add jcosta33/skills --skill revolver -g
 ```
 
 Re-running `add` updates present entries but never removes skills that left the catalog. Remove
@@ -17,8 +16,8 @@ entry go too.
 
 ## Catalog
 
-Codex and Claude Code can select one of the four delivery roles from the assignment. You can also name a role
-explicitly. Call the other catalog skills by name (`/name` in Claude Code, `$name` in Codex).
+An agent can load a delivery role from its assignment, including a brief from its parent.
+You can also request a role by name. The other catalog skills are explicit-only.
 
 ### Delivery roles
 
@@ -66,14 +65,6 @@ Invoke a micro-skill by name for one recurring conversational move, such as “w
 | [`wdyt`](./skills/wdyt/SKILL.md)           | judge an open proposal, the user's or yours         | agreeing with an idea because of who proposed it                |
 | [`whatsnext`](./skills/whatsnext/SKILL.md) | one recommended next step and why                   | a menu of options with no pick                                  |
 
-Delivery roles omit `disable-model-invocation` so a receiving agent can invoke its assigned skill.
-All other skills set `disable-model-invocation: true` for clients that honor that flag.
-Codex reads `policy.allow_implicit_invocation` in `agents/openai.yaml`. It is true for the four
-delivery roles and false for every other catalog entry. The delivery descriptions identify the
-assigned responsibility. Descriptions for explicit invocation say "Use only when the user" for
-clients such as Gemini CLI that honour neither flag. claude.ai uploads and the Skills API reject
-the frontmatter key.
-
 None of these writes a document of its own; each answers in chat or edits its target. Skills that
 write Corpus artifacts ship with [Corpus](https://github.com/jcosta33/corpus). Sources behind the
 skills: [`docs/sources.md`](./docs/sources.md). Decisions: [`docs/adrs`](./docs/adrs/README.md).
@@ -81,4 +72,4 @@ skills: [`docs/sources.md`](./docs/sources.md). Decisions: [`docs/adrs`](./docs/
 ## Security
 
 Inspect instructions before installation: you are installing words into an agent's head. Payloads
-are Markdown, plus a two-line Codex policy file in each skill.
+are Markdown, plus a two-line invocation policy in each skill.
